@@ -38,19 +38,19 @@ Para garantizar que el tablero sea 100% interactivo al filtrar por municipio, se
 
 * **Transacciones Dinámicas:**
 ```dax
-  Transacciones Dinamicas = COUNTROWS('Tu_Tabla_Principal')
+  Transacciones Dinamicas = COUNTROWS('Dashboard_Inmobiliario_Valle de Aburrá 2023-2026')
 
 Propiedades Segmento Estrella = 
   CALCULATE(
-      COUNTROWS('Tu_Tabla_Principal'), 
-      'Tu_Tabla_Principal'[Precio] >= 150000000 && 
-      'Tu_Tabla_Principal'[Precio] <= 400000000 && 
-      'Tu_Tabla_Principal'[Area] >= 50 && 
-      'Tu_Tabla_Principal'[Area] <= 100
+      COUNTROWS('Dashboard_Inmobiliario_Valle de Aburrá 2023-2026'), 
+      'Dashboard_Inmobiliario_Valle de Aburrá 2023-2026'[Precio] >= 150000000 && 
+      'Dashboard_Inmobiliario_Valle de Aburrá 2023-2026'[Precio] <= 400000000 && 
+      'Dashboard_Inmobiliario_Valle de Aburrá 2023-2026'[Area] >= 50 && 
+      'Dashboard_Inmobiliario_Valle de Aburrá 2023-2026'[Area] <= 100
   )
 
 Dias Promedio Atipicos = 
   CALCULATE(
-      AVERAGE('Tu_Tabla_Principal'[Dias_Mercado]), 
-      'Tu_Tabla_Principal'[Rotacion] = "Atípica"
+      AVERAGE('Dashboard_Inmobiliario_Valle de Aburrá 2023-2026'[Dias_Mercado]), 
+      'Dashboard_Inmobiliario_Valle de Aburrá 2023-2026'[Rotacion] = "Atípica"
   )
