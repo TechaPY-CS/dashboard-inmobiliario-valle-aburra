@@ -22,7 +22,7 @@ El análisis se fundamenta en una base de datos principal de **4,000 registros d
 ### 3. Comportamiento Geográfico (Zonas de Enfoque)
 * **Envigado / Medellín (Poblado):** Clasificados como segmento *Premium*. Precios muy altos, rotación baja a media (Días estimados: 65 - 90 días).
 * **Sabaneta:** Clasificado como *Alta Rotación*. Precios medios y excelente dinamismo (Días estimados: 28 días).
-* *** *Nota de conciliación:* Los tres segmentos suman **3,585 propiedades (89.63%)**. Las **415 propiedades restantes (10.37%)** corresponden a registros fuera de esta clasificación (pendiente de detallar si son valores nulos, atípicos excluidos o sin precio asignado).
+* *** * *Nota de conciliación:* Los tres segmentos suman **3,585 propiedades (89.63%)**. El segmento **Zona Estrella** aplica un doble criterio (precio entre $150M y $400M **y** área entre 50 y 100 m²), por lo que las **415 propiedades restantes (10.37%)** quedan fuera de esa intersección (por área fuera de rango u otras condiciones en la base).
 ---
 
 ## 🛠️ Paso a Paso del Desarrollo en Power BI
