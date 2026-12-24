@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Inmobiliario — Valle de Aburrá (2023-2026) | TechaPÿ</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #102033;
+      --muted: #5a6b82;
+      --border: #dfe6ef;
+      --primary: #0f4c5c;
+      --primary-light: #e6f2f4;
+      --accent: #e36414;
+      --accent-soft: #fff2ea;
+      --star: #1f7a8c;
+      --eco: #2a9d8f;
+      --prem: #3d5a80;
+      --other: #94a3b8;
+      --shadow: 0 8px 24px rgba(16, 32, 51, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 18px 48px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f4c5c 0%, #163a4d 100%);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    header p {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 14px;
+      margin-top: 6px;
+      max-width: 680px;
+    }
+
+    .badge-audit {
+      background: #ffffff;
+      color: var(--primary);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .notice {
+      background: var(--accent-soft);
+      border: 1px solid #f7cfb3;
+      color: #7c3508;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .filters span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 6px 0 4px;
+    }
+
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .bar-row {
+      margin-bottom: 14px;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+    }
+
+    .bar-row:hover {
+      background: var(--surface-alt);
+    }
+
+    .bar-row.dimmed {
+      opacity: 0.35;
+    }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      gap: 12px;
+    }
+
+    .bar-title { font-weight: 600; }
+    .bar-metrics { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .bar-track {
+      height: 14px;
+      background: #eaf0f6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .legend {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+      font-size: 12.5px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 11px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+
+    tr.total-row td {
+      font-weight: 700;
+      background: var(--primary-light);
+      border-bottom: none;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #eef3f8;
+      color: var(--text);
+    }
+
+    .pill.alta { background: #e1f5f1; color: #0f6257; }
+    .pill.media { background: #fff4e5; color: #9a4a00; }
+    .pill.baja { background: #e8eef6; color: #2b4564; }
+
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .zone-box {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .zone-box h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .zone-box p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .dax-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      overflow-x: auto;
+      line-height: 1.55;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="brand-tag">TechaPÿ · Claudia Suárez · Portafolio de Analítica</span>
+        <h1>Dashboard Inmobiliario — Valle de Aburrá (2023-2026)</h1>
+        <p>Vista ejecutiva interactiva construida con los KPIs auditados del repositorio. Permite explorar la segmentación por precio, la conciliación del total de registros y el comportamiento geográfico clave.</p>
+      </div>
+      <div class="badge-audit">
+        Base conciliada: 4,000 registros (100.00%)
+      </div>
+    </header>
+
+    <div class="notice">
+      <strong>Nota metodológica y de trazabilidad:</strong> Esta página es una vista web resumen (prototipo interactivo en HTML) generada exclusivamente con los indicadores documentados en el <code>README.md</code> del proyecto. No contiene datos personales ni filas ficticias adicionales.
+    </div>
+
+    <div class="filters" aria-label="Filtros por segmento">
+      <span>Filtrar segmento:</span>
+      <button class="filter-btn active" data-segment="all">Todos (4,000)</button>
+      <button class="filter-btn" data-segment="eco">Económico (&lt; $150M)</button>
+      <button class="filter-btn" data-segment="star">Zona Estrella ($150M–$400M)</button>
+      <button class="filter-btn" data-segment="prem">Premium (&gt; $400M)</button>
+      <button class="filter-btn" data-segment="other">Fuera de intersección</button>
+    </div>
+
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Transacciones visibles</div>
+        <div class="kpi-value" id="kpi-count">4,000</div>
+        <div class="kpi-sub" id="kpi-pct">100.00% de la base analizada</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Precio promedio (global)</div>
+        <div class="kpi-value">$311.7M</div>
+        <div class="kpi-sub">COP por propiedad</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Días en mercado (Atípicos)</div>
+        <div class="kpi-value">104.66</div>
+        <div class="kpi-sub">Días promedio · Método IQR</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Conciliación de segmentos</div>
+        <div class="kpi-value" id="kpi-audit">415</div>
+        <div class="kpi-sub">Propiedades fuera de intersección (10.37%)</div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <h2>Distribución por Segmento de Precio</h2>
+        <p class="subtitle">Haz clic en cualquier barra para enfocarte en ese segmento.</p>
+        <div id="bars-container"></div>
+      </div>
+
+      <div class="card">
+        <h2>Proporción del Mercado (Total = 4,000)</h2>
+        <p class="subtitle">Cuadre exacto incluyendo registros fuera de intersección.</p>
+        <div class="donut-wrap">
+          <svg id="donut-svg" width="210" height="210" viewBox="0 0 210 210" aria-label="Gráfico de anillo de segmentos"></svg>
+          <div class="legend" id="donut-legend"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom: 20px;">
+      <h2>Cuadro de Conciliación y Rotación</h2>
+      <p class="subtitle">Auditoría numérica entre el total de transacciones y la suma de los segmentos documentados.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Segmento</th>
+            <th>Criterio</th>
+            <th>Propiedades</th>
+            <th>% del Total</th>
+            <th>Rotación</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <h2>Comportamiento Geográfico (Zonas de Enfoque)</h2>
+        <p class="subtitle">Resumen de zonas documentadas en el proyecto.</p>
+        <div class="zone-grid">
+          <div class="zone-box">
+            <h3>Envigado / Medellín (El Poblado)</h3>
+            <p><strong>Segmento:</strong> Premium · Precios muy altos, rotación baja a media.</p>
+            <p style="margin-top:6px;"><strong>Días estimados en mercado:</strong> 65 – 90 días.</p>
+          </div>
+          <div class="zone-box">
+            <h3>Sabaneta</h3>
+            <p><strong>Segmento:</strong> Alta Rotación · Precios medios y excelente dinamismo.</p>
+            <p style="margin-top:6px;"><strong>Días estimados en mercado:</strong> 28 días.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Lógica de Medidas DAX (Referencia)</h2>
+        <p class="subtitle">Reemplaza <code>'Tu_Tabla_Principal'</code> por el nombre real de tu tabla en Power BI.</p>
+        <pre class="dax-box">Transacciones Dinamicas =
+  COUNTROWS('Tu_Tabla_Principal')
+
+Propiedades Segmento Estrella =
+  CALCULATE(
+    COUNTROWS('Tu_Tabla_Principal'),
+    'Tu_Tabla_Principal'[Precio] &gt;= 150000000 &amp;&amp;
+    'Tu_Tabla_Principal'[Precio] &lt;= 400000000 &amp;&amp;
+    'Tu_Tabla_Principal'[Area] &gt;= 50 &amp;&amp;
+    'Tu_Tabla_Principal'[Area] &lt;= 100
+  )
+
+Dias Promedio Atipicos =
+  CALCULATE(
+    AVERAGE('Tu_Tabla_Principal'[Dias_Mercado]),
+    'Tu_Tabla_Principal'[Rotacion] = "Atípica"
+  )</pre>
+      </div>
+    </section>
+
+    <footer>
+      Elaborado por Claudia Patricia Suárez · TechaPÿ ("Transformando datos en decisiones") · Valle de Aburrá, Colombia
+    </footer>
+  </div>
+
+  <script>
+    const DATA = [
+      {
+        id: "eco",
+        name: "Económico",
+        rule: "Precio < $150M",
+        count: 1528,
+        pct: 38.20,
+        rotation: "Media-alta",
+        pillClass: "media",
+        color: "#2a9d8f"
+      },
+      {
+        id: "star",
+        name: "Zona Estrella",
+        rule: "$150M – $400M y área 50–100 m²",
+        count: 1173,
+        pct: 29.33,
+        rotation: "Alta",
+        pillClass: "alta",
+        color: "#1f7a8c"
+      },
+      {
+        id: "prem",
+        name: "Premium",
+        rule: "Precio > $400M",
+        count: 884,
+        pct: 22.10,
+        rotation: "Baja",
+        pillClass: "baja",
+        color: "#3d5a80"
+      },
+      {
+        id: "other",
+        name: "Fuera de intersección",
+        rule: "No cumplen doble filtro de área o sin clasificar",
+        count: 415,
+        pct: 10.37,
+        rotation: "Por revisar",
+        pillClass: "",
+        color: "#94a3b8"
+      }
+    ];
+
+    const TOTAL = 4000;
+    let activeSegment = "all";
+
+    function formatNumber(n) {
+      return n.toLocaleString("en-US");
+    }
+
+    function renderBars() {
+      const container = document.getElementById("bars-container");
+      container.innerHTML = "";
+      DATA.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "bar-row" + (activeSegment !== "all" && activeSegment !== item.id ? " dimmed" : "");
+        row.innerHTML = `
+          <div class="bar-header">
+            <span class="bar-title">${item.name} <small style="color:var(--muted);font-weight:400;">(${item.rule})</small></span>
+            <span class="bar-metrics">${formatNumber(item.count)} · ${item.pct.toFixed(2)}%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${item.pct}%; background:${item.color};"></div>
+          </div>
+        `;
+        row.addEventListener("click", () => {
+          activeSegment = activeSegment === item.id ? "all" : item.id;
+          updateUI();
+        });
+        container.appendChild(row);
+      });
+    }
+
+    function renderDonut() {
+      const svg = document.getElementById("donut-svg");
+      const legend = document.getElementById("donut-legend");
+      svg.innerHTML = "";
+      legend.innerHTML = "";
+
+      const r = 74;
+      const cx = 105;
+      const cy = 105;
+      const circumference = 2 * Math.PI * r;
+      let offset = 0;
+
+      DATA.forEach(item => {
+        const segmentLen = (item.pct / 100) * circumference;
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", cx);
+        circle.setAttribute("cy", cy);
+        circle.setAttribute("r", r);
+        circle.setAttribute("fill", "transparent");
+        circle.setAttribute("stroke", item.color);
+        circle.setAttribute("stroke-width", activeSegment === item.id ? "34" : "28");
+        circle.setAttribute("stroke-dasharray", `${segmentLen} ${circumference}`);
+        circle.setAttribute("stroke-dashoffset", `${-offset}`);
+        circle.setAttribute("transform", `rotate(-90 ${cx} ${cy})`);
+        circle.setAttribute("opacity", activeSegment !== "all" && activeSegment !== item.id ? "0.28" : "1");
+        circle.style.transition = "all 0.2s ease";
+        circle.style.cursor = "pointer";
+        circle.addEventListener("click", () => {
+          activeSegment = activeSegment === item.id ? "all" : item.id;
+          updateUI();
+        });
+        svg.appendChild(circle);
+        offset += segmentLen;
+
+        const leg = document.createElement("div");
+        leg.className = "legend-item";
+        leg.innerHTML = `<span class="dot" style="background:${item.color};"></span><span>${item.name} (${item.pct.toFixed(1)}%)</span>`;
+        legend.appendChild(leg);
+      });
+
+      const selected = activeSegment === "all"
+        ? { count: TOTAL, label: "Total base" }
+        : (() => {
+            const f = DATA.find(d => d.id === activeSegment);
+            return { count: f.count, label: f.name };
+          })();
+
+      const textMain = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      textMain.setAttribute("x", cx);
+      textMain.setAttribute("y", cy - 2);
+      textMain.setAttribute("text-anchor", "middle");
+      textMain.setAttribute("font-size", "26");
+      textMain.setAttribute("font-weight", "800");
+      textMain.setAttribute("fill", "#102033");
+      textMain.textContent = formatNumber(selected.count);
+      svg.appendChild(textMain);
+
+      const textSub = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      textSub.setAttribute("x", cx);
+      textSub.setAttribute("y", cy + 18);
+      textSub.setAttribute("text-anchor", "middle");
+      textSub.setAttribute("font-size", "12");
+      textSub.setAttribute("fill", "#5a6b82");
+      textSub.textContent = selected.label;
+      svg.appendChild(textSub);
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("table-body");
+      tbody.innerHTML = "";
+      DATA.forEach(item => {
+        const isHighlighted = activeSegment === "all" || activeSegment === item.id;
+        const tr = document.createElement("tr");
+        if (!isHighlighted) tr.style.opacity = "0.4";
+        tr.innerHTML = `
+          <td><strong>${item.name}</strong></td>
+          <td>${item.rule}</td>
+          <td>${formatNumber(item.count)}</td>
+          <td>${item.pct.toFixed(2)}%</td>
+          <td><span class="pill ${item.pillClass}">${item.rotation}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const totalTr = document.createElement("tr");
+      totalTr.className = "total-row";
+      totalTr.innerHTML = `
+        <td>Total conciliado</td>
+        <td>Base completa analizada</td>
+        <td>4,000</td>
+        <td>100.00%</td>
+        <td>Cuadrado</td>
+      `;
+      tbody.appendChild(totalTr);
+    }
+
+    function updateUI() {
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.segment === activeSegment);
+      });
+
+      const kpiCount = document.getElementById("kpi-count");
+      const kpiPct = document.getElementById("kpi-pct");
+      if (activeSegment === "all") {
+        kpiCount.textContent = "4,000";
+        kpiPct.textContent = "100.00% de la base analizada";
+      } else {
+        const f = DATA.find(d => d.id === activeSegment);
+        kpiCount.textContent = formatNumber(f.count);
+        kpiPct.textContent = `${f.pct.toFixed(2)}% de la base analizada · ${f.name}`;
+      }
+
+      renderBars();
+      renderDonut();
+      renderTable();
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeSegment = btn.dataset.segment;
+        updateUI();
+      });
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
