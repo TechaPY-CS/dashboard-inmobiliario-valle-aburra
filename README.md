@@ -1,4 +1,5 @@
 # 📊 Proyecto: Dashboard Inmobiliario - Valle de Aburrá (2023-2026)
+🔗 **Ver dashboard interactivo en vivo:** https://techapy-cs.github.io/dashboard-inmobiliario-valle-aburra/
 ## Curso Avanzado de Análisis de Datos e Inteligencia de Negocios
 
 Este repositorio contiene el desarrollo completo de un tablero de control interactivo en Power BI para el análisis del mercado inmobiliario en el Valle de Aburrá. El objetivo principal es transformar datos brutos de transacciones en insights estratégicos para optimizar la toma de decisiones comerciales, la gestión de inventario y las estrategias de marketing.
