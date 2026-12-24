@@ -7,7 +7,7 @@ Este repositorio contiene el desarrollo completo de un tablero de control intera
 
 ## 📅 Estructura de Datos del Proyecto
 
-El análisis se fundamenta en una base de datos principal de **4,000 registros de transacciones** distribuidos en los diferentes municipios de la región subantillana, consolidados en los siguientes componentes clave:
+El análisis se fundamenta en una base de datos principal de **4,000 registros de transacciones** distribuidos en los diferentes municipios de la subregión del Valle de Aburrá, consolidados en los siguientes componentes clave:
 
 ### 1. Resumen de Indicadores Clave (KPIs)
 * **Total Transacciones:** 4,000 registros analizados.
